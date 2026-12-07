@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\MegaMenuApi\Api;
 
+use Hryvinskyi\MegaMenuApi\Api\Data\Editing\ReferenceDescriptionInterface;
 use Hryvinskyi\MegaMenuApi\Api\Reference\PortableReferenceInterface;
 use Hryvinskyi\MegaMenuApi\Api\Reference\ReferenceCheckInterface;
 use Hryvinskyi\MegaMenuApi\Api\Reference\ReferenceResolverInterface;
@@ -29,9 +30,24 @@ use Hryvinskyi\MegaMenuApi\Api\Reference\ReferenceResolverInterface;
 interface LinkKindInterface extends ReferenceCheckInterface, ReferenceResolverInterface, PortableReferenceInterface
 {
     /**
+     * The field of a reference that names its kind
+     */
+    public const KIND_FIELD = 'k';
+
+    /**
      * Get the kind's code, as the `k` field of a reference names it
      *
      * @return string
      */
     public function getCode(): string;
+
+    /**
+     * Describe the kind to a screen that writes a reference of it
+     *
+     * What it says agrees with what this kind demands: a field it calls required is a field `check()` refuses a
+     * reference without.
+     *
+     * @return ReferenceDescriptionInterface|null Null for a kind no screen offers; a reference of it is left as it is
+     */
+    public function describe(): ?ReferenceDescriptionInterface;
 }
