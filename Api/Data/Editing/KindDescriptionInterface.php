@@ -37,7 +37,20 @@ interface KindDescriptionInterface
     public function getLabel(): string;
 
     /**
+     * Get the name of the glyph a screen draws a part of this kind with
+     *
+     * One of the names the admin's own icon set knows. Empty for a kind with no glyph of its own, whose rows a
+     * screen then draws with the space for one left empty.
+     *
+     * @return string
+     */
+    public function getIcon(): string;
+
+    /**
      * Get the fields a part of this kind has
+     *
+     * The fields stand in named sections of a part's form, in the order they are listed: a section opens where the
+     * first field names it and closes where the next field names another, and no later field returns to it.
      *
      * @return list<FieldDescriptionInterface>
      */

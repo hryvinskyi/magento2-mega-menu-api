@@ -30,6 +30,7 @@ interface KindDescriptionFactoryInterface
      *
      * @param string $code
      * @param string $label Translated
+     * @param string $icon The glyph a screen draws a part of the kind with; empty for a kind with none of its own
      * @param list<FieldDescriptionInterface> $fields
      * @param list<Place> $places The places a part of the kind may stand in
      * @param Place|null $placeOfChildren Null when it holds no part, or when the submenu field decides
@@ -41,6 +42,7 @@ interface KindDescriptionFactoryInterface
     public function kind(
         string $code,
         string $label,
+        string $icon,
         array $fields,
         array $places,
         ?Place $placeOfChildren = null,
@@ -54,6 +56,7 @@ interface KindDescriptionFactoryInterface
      *
      * @param string $code
      * @param string $label Translated
+     * @param string $icon The glyph a screen draws a block of the kind with; empty for a kind with none of its own
      * @param list<FieldDescriptionInterface> $fields
      * @param Place|null $placeOfChildren Null for a block that holds no part
      * @param array<string,mixed> $startingValues Field name → its value in the stored form
@@ -62,6 +65,7 @@ interface KindDescriptionFactoryInterface
     public function block(
         string $code,
         string $label,
+        string $icon,
         array $fields,
         ?Place $placeOfChildren = null,
         array $startingValues = []

@@ -39,6 +39,17 @@ interface FieldDescriptionInterface
     public function getLabel(): string;
 
     /**
+     * Get the wording of the section of a part's form the field stands in, translated
+     *
+     * Empty for the section a screen prints with no heading of its own, which is where a field names no section.
+     * Empty as well for a field standing inside a record: such a field is drawn where the record it belongs to is,
+     * and so stands in that record's own section.
+     *
+     * @return string
+     */
+    public function getGroup(): string;
+
+    /**
      * Get what the field holds
      *
      * @return FieldType
