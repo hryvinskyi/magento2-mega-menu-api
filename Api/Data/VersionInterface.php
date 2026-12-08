@@ -67,6 +67,17 @@ interface VersionInterface
     public function getNumber(): ?int;
 
     /**
+     * Get how many times the version's tree has been stored: 1 once it was stored, one more on each replacement
+     *
+     * Only the draft of a menu is ever replaced, so only a draft's count grows, and a save of a draft is made
+     * against it: a save that names a count the draft no longer holds is refused, because someone else saved it
+     * meanwhile. It is not the written menu's revision, which is a hash of what a store view is shown.
+     *
+     * @return int
+     */
+    public function getRevision(): int;
+
+    /**
      * Get the version's name
      *
      * @return string

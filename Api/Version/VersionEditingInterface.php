@@ -13,6 +13,7 @@ use Hryvinskyi\MegaMenuApi\Api\Data\Tree\ChangeInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Tree\TreeInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\VersionInterface;
 use Hryvinskyi\MegaMenuApi\Api\Exception\InvalidTreeException;
+use Hryvinskyi\MegaMenuApi\Api\Exception\StaleDraftException;
 use Magento\Framework\Exception\InputException;
 use Magento\Framework\Exception\NoSuchEntityException;
 
@@ -29,13 +30,26 @@ interface VersionEditingInterface
     /**
      * Replace the tree of a menu's draft
      *
+     * A screen that edits one menu reads the draft's revision with its tree and gives it back here, so that of two
+     * people editing one menu the second is told rather than overwriting the first. The check and the write happen
+     * with the menu's row locked inside one transaction, so two saves of one draft are made one after the other
+     * whatever else the shop is doing. Whatever answers nothing to give — the shop's own work, an import, a
+     * command — passes no revision and replaces the draft as it stands.
+     *
      * @param int $menuId
      * @param TreeInterface $tree
      * @param string $actor Who saves it: an admin's user name, or `console`
-     * @return VersionInterface The draft
+     * @param int|null $revision The revision the caller read the draft at; null to replace it whatever it holds
+     * @return VersionInterface The draft, at the revision the next save must name
      * @throws NoSuchEntityException When no menu has that id
+     * @throws StaleDraftException When the draft no longer holds the revision given, in which case nothing is stored
      */
-    public function saveDraft(int $menuId, TreeInterface $tree, string $actor): VersionInterface;
+    public function saveDraft(
+        int $menuId,
+        TreeInterface $tree,
+        string $actor,
+        ?int $revision = null
+    ): VersionInterface;
 
     /**
      * Save a campaign of a menu, new or in place of an existing one

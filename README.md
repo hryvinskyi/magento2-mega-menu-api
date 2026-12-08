@@ -61,11 +61,11 @@ A contract holds the methods of one role, so a class asks for what it calls and 
 | Contract | Does |
 |---|---|
 | `Version\MenuVersionsInterface` | `get`, `draftOf`, `unpublishedChanges`, `listOf`. Reads the versions of a menu. |
-| `Version\VersionEditingInterface` | `saveDraft`, `saveCampaign`, `deleteCampaign`. Keeps the draft of a menu and its campaigns. |
+| `Version\VersionEditingInterface` | `saveDraft($menuId, TreeInterface, $actor, $revision = null)`, `saveCampaign`, `deleteCampaign`. Keeps the draft of a menu and its campaigns. A save made against the revision the draft was read at is refused when the draft no longer holds it (`Exception\StaleDraftException`), so of two people editing one menu the second is told rather than overwriting the first; the check and the write happen with the menu's row locked inside one transaction. A caller with no revision to name passes none and replaces the draft as it stands. |
 | `PublishingInterface` | `publish($menuId, $actor, $note)`: the draft becomes the next regular version. Throws `Exception\NothingToPublishException` when the draft does not differ from what is live. A menu never published is published even when its draft is empty. |
 | `ScheduleInterface` | `liveAt`, `liveTreeAt`, `nextSwitchAfter`, `upcoming`. Instants are UTC, `Y-m-d H:i:s`. |
 | `ScheduledWorkInterface` | `lastRunAt()`: when the engine's scheduled pass last ended, or null before its first run. |
-| `Data\VersionInterface`, `Data\SwitchInterface` | A version (`KIND_REGULAR`, `KIND_DRAFT`, `KIND_CAMPAIGN`) and an instant at which what is live changes. |
+| `Data\VersionInterface`, `Data\SwitchInterface` | A version (`KIND_REGULAR`, `KIND_DRAFT`, `KIND_CAMPAIGN`) and an instant at which what is live changes. `getRevision()` counts how many times the version's tree has been stored — 1 once it was stored, one more on each replacement — and a save of a draft is made against it. |
 
 ### The tree
 
