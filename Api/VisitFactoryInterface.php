@@ -26,6 +26,7 @@ interface VisitFactoryInterface
      * @param string $pageType A code the page types know; '' when it is none of them
      * @param int|null $categoryId The category whose page is viewed; null on any other page
      * @param string|null $cmsPage The identifier of the CMS page viewed; null on any other page
+     * @param string|null $date The day of the visit in the store's calendar, `Y-m-d`; null for the store's today
      * @return VisitInterface
      */
     public function forPage(
@@ -33,7 +34,8 @@ interface VisitFactoryInterface
         int $customerGroupId,
         string $pageType,
         ?int $categoryId,
-        ?string $cmsPage
+        ?string $cmsPage,
+        ?string $date = null
     ): VisitInterface;
 
     /**
@@ -41,7 +43,8 @@ interface VisitFactoryInterface
      *
      * @param int $storeId
      * @param int $customerGroupId
+     * @param string|null $date The day of the visit in the store's calendar, `Y-m-d`; null for the store's today
      * @return VisitInterface
      */
-    public function forNoPage(int $storeId, int $customerGroupId): VisitInterface;
+    public function forNoPage(int $storeId, int $customerGroupId, ?string $date = null): VisitInterface;
 }

@@ -48,10 +48,12 @@ interface MenuImportInterface
      * @param array<string,MissingLinkChoice> $choices By the key of each missing link; a missing link without a
      *        choice is left out
      * @param string $actor Who imports it: an admin's user name, or `console`
+     * @param bool $withDates Whether a campaign keeps the dates the file gives it. Pass false for a person who may
+     *        not publish: a campaign with dates takes over by itself once its menu is live
      * @return list<ArrivedMenuInterface> Each menu created, in the order of the file, with the versions and the links
      *     it arrived with
      * @throws NotAMenuExportException When the file is not a menu export
      * @throws InvalidExportException When the file is a menu export with a fault
      */
-    public function import(string $json, array $choices, string $actor): array;
+    public function import(string $json, array $choices, string $actor, bool $withDates = true): array;
 }

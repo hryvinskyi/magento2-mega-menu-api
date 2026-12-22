@@ -1,6 +1,6 @@
 {
     "name": "hryvinskyi/magento2-mega-menu-api",
-    "description": "The service contracts and published data of the mega menu for Magento 2, without an implementation.",
+    "description": "The service contracts and published data of the mega menu for Magento 2, without an implementation, and the source of the protocol between its editor and the preview frame, which the editor's and the storefront's browser builds bundle.",
     "type": "magento2-module",
     "version": "1.0.0",
     "license": "MIT",
@@ -13,6 +13,14 @@
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
         "magento/framework": "*"
+    },
+    "suggest": {
+        "hryvinskyi/magento2-mega-menu": "The implementation of these contracts: the mega menu engine"
+    },
+    "archive": {
+        "exclude": [
+            "/frontend/preview-protocol/node_modules"
+        ]
     },
     "autoload": {
         "files": [

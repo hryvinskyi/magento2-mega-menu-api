@@ -106,6 +106,20 @@ interface MenuDesignInterface
     public function getSubmenus(): string;
 
     /**
+     * Get the colour that marks the menu's active and hovered titles
+     *
+     * @return string `#rrggbb` in lower case; '' when the theme's own accent applies
+     */
+    public function getAccent(): string;
+
+    /**
+     * Whether a bar of the menu's own items stays at the bottom of a narrow screen
+     *
+     * @return bool
+     */
+    public function hasBottomBar(): bool;
+
+    /**
      * Get the stored form of the choices
      *
      * @return array<string, string|bool|array<string, string>>

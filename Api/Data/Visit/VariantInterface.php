@@ -32,4 +32,12 @@ interface VariantInterface
      * @return bool
      */
     public function hides(string $partId): bool;
+
+    /**
+     * Get the parts the variant hides
+     *
+     * @return list<string> Their identifiers, each once, in the order of the identifiers as texts, so that two
+     *         variants hiding the same parts list them alike
+     */
+    public function getHidden(): array;
 }

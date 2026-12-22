@@ -60,10 +60,12 @@ interface MenuManagementInterface
     public function duplicate(int $menuId, string $actor): MenuInterface;
 
     /**
-     * Set where a menu is placed and the store views it serves
+     * Set where a menu is placed and the store views it serves, at once and in its draft
      *
      * A menu that is live takes the header of each store view it now serves at once and gives back the header of
-     * each it no longer serves; a menu never published takes no header.
+     * each it no longer serves; a menu never published takes no header. The draft's placement is set to the same in
+     * the same transaction, so the next publish keeps it rather than applying the one the draft held, and an editor
+     * holding the draft from before is told on its next save that the draft has changed.
      *
      * @param int $menuId
      * @param string $place One of MenuInterface's PLACE_* constants

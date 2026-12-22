@@ -97,4 +97,11 @@ interface WrittenEntryInterface
      * @return WrittenSubmenuInterface|null Null when nothing opens under it
      */
     public function getSubmenu(): ?WrittenSubmenuInterface;
+
+    /**
+     * Get the entry's own design
+     *
+     * @return WrittenDesignInterface|null Null when it has none
+     */
+    public function getDesign(): ?WrittenDesignInterface;
 }

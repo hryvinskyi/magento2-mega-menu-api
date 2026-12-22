@@ -42,10 +42,31 @@ interface MenuVersionsInterface
     /**
      * Count the changes between what is live and the draft
      *
+     * Each change of the tree counts, and the Design and the placement count one each when the draft's differs from
+     * the live version's Design and from where the menu is now.
+     *
      * @param int $menuId
      * @return int 0 for a menu never published
      */
     public function unpublishedChanges(int $menuId): int;
+
+    /**
+     * Get the regular version a menu shows now
+     *
+     * @param int $menuId
+     * @return VersionInterface|null The regular version that went live last; a publish set for a later time is not
+     *     in effect before that time. Null for a menu with none live yet
+     */
+    public function regularInEffect(int $menuId): ?VersionInterface;
+
+    /**
+     * Identify the exact version and tree a campaign was opened against, without reading the menu again.
+     *
+     * @param VersionInterface $base The regular version in effect, or the draft before first publication
+     * @return string Opaque key for a campaign tree save
+     * @throws NoSuchEntityException When the version has no tree
+     */
+    public function campaignBaseKey(VersionInterface $base): string;
 
     /**
      * Get every version of a menu

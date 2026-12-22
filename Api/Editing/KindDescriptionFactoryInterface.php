@@ -12,6 +12,7 @@ namespace Hryvinskyi\MegaMenuApi\Api\Editing;
 use Hryvinskyi\MegaMenuApi\Api\Data\Editing\FieldDescriptionInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Editing\KindDescriptionInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Editing\ReferenceDescriptionInterface;
+use Hryvinskyi\MegaMenuApi\Api\Data\Editing\StartingPartInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Editing\SubmenuDescriptionInterface;
 use Hryvinskyi\MegaMenuApi\Api\Tree\Place;
 
@@ -37,6 +38,7 @@ interface KindDescriptionFactoryInterface
      * @param array<string,mixed> $startingValues Field name → its value in the stored form
      * @param list<string> $startingChildren The codes of the kinds a new one starts out holding
      * @param string|null $submenuField The field whose value names what opens under the part
+     * @param list<FieldDescriptionInterface> $designFields The fields of a part's own design
      * @return KindDescriptionInterface
      */
     public function kind(
@@ -48,7 +50,8 @@ interface KindDescriptionFactoryInterface
         ?Place $placeOfChildren = null,
         array $startingValues = [],
         array $startingChildren = [],
-        ?string $submenuField = null
+        ?string $submenuField = null,
+        array $designFields = []
     ): KindDescriptionInterface;
 
     /**
@@ -60,6 +63,7 @@ interface KindDescriptionFactoryInterface
      * @param list<FieldDescriptionInterface> $fields
      * @param Place|null $placeOfChildren Null for a block that holds no part
      * @param array<string,mixed> $startingValues Field name → its value in the stored form
+     * @param list<FieldDescriptionInterface> $designFields The fields of a block's own design
      * @return KindDescriptionInterface
      */
     public function block(
@@ -68,7 +72,8 @@ interface KindDescriptionFactoryInterface
         string $icon,
         array $fields,
         ?Place $placeOfChildren = null,
-        array $startingValues = []
+        array $startingValues = [],
+        array $designFields = []
     ): KindDescriptionInterface;
 
     /**
@@ -80,7 +85,7 @@ interface KindDescriptionFactoryInterface
      * @param int|null $maxDepth It opens while fewer than this many parts stand above the item; null for any depth
      * @param list<string> $requiredFields The fields the item needs besides its own required ones
      * @param Place|null $placeOfChildren Null when nothing opens under the item
-     * @param list<string> $startingChildren The codes of the kinds the item starts out holding
+     * @param list<StartingPartInterface> $startingParts The parts the item starts out holding
      * @return SubmenuDescriptionInterface
      */
     public function submenu(
@@ -90,8 +95,24 @@ interface KindDescriptionFactoryInterface
         ?int $maxDepth = null,
         array $requiredFields = [],
         ?Place $placeOfChildren = null,
-        array $startingChildren = []
+        array $startingParts = []
     ): SubmenuDescriptionInterface;
+
+    /**
+     * One part an item starts out holding when it is given a submenu
+     *
+     * @param string $kind The code of its kind
+     * @param array<string,mixed> $values Every field it starts with, by name, in the stored form
+     * @param list<StartingPartInterface> $parts The parts inside it
+     * @param bool $ofItemCategory It is about the subcategories of the category the item leads to
+     * @return StartingPartInterface
+     */
+    public function startingPart(
+        string $kind,
+        array $values = [],
+        array $parts = [],
+        bool $ofItemCategory = false
+    ): StartingPartInterface;
 
     /**
      * The description of one kind of reference

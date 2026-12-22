@@ -57,4 +57,11 @@ interface WrittenColumnInterface
      * @return list<WrittenBlockInterface> In order
      */
     public function getBlocks(): array;
+
+    /**
+     * Get the column's own design
+     *
+     * @return WrittenDesignInterface|null Null when it has none
+     */
+    public function getDesign(): ?WrittenDesignInterface;
 }

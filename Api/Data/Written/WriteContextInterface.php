@@ -43,4 +43,13 @@ interface WriteContextInterface
      * @return int|null Null outside a tab
      */
     public function getTabCategoryId(): ?int;
+
+    /**
+     * Whether a column without a block and a block with nothing to show are written too, for a person editing the menu
+     *
+     * No visitor is shown either, so a write for the storefront answers false.
+     *
+     * @return bool
+     */
+    public function keepsEmptyParts(): bool;
 }

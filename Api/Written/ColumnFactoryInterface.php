@@ -11,6 +11,7 @@ namespace Hryvinskyi\MegaMenuApi\Api\Written;
 
 use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenBlockInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenColumnInterface;
+use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenDesignInterface;
 
 /**
  * Creates the columns of a panel of a written menu; it only creates one value from its arguments, and checks
@@ -29,6 +30,7 @@ interface ColumnFactoryInterface
      * @param array<string,array<string,int>> $widths Breakpoint set → breakpoint name → twelfths
      * @param array<string,list<string>> $hidden Breakpoint set → breakpoint names it is not shown on
      * @param list<WrittenBlockInterface> $blocks
+     * @param WrittenDesignInterface|null $design Its own design; null when it has none
      * @return WrittenColumnInterface
      */
     public function column(
@@ -37,6 +39,7 @@ interface ColumnFactoryInterface
         int $width,
         array $widths,
         array $hidden,
-        array $blocks
+        array $blocks,
+        ?WrittenDesignInterface $design
     ): WrittenColumnInterface;
 }

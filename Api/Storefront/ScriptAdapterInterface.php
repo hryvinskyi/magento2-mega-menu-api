@@ -32,4 +32,11 @@ interface ScriptAdapterInterface
      * @return string
      */
     public function getLabel(): string;
+
+    /**
+     * Get the adapter's name as it stands inside a sentence, translated: what a menu is "opened with"
+     *
+     * @return string Such as `a RequireJS module`, with no full stop
+     */
+    public function getNameInSentence(): string;
 }

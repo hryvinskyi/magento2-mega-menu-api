@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\MegaMenuApi\Api\Data;
 
+use Hryvinskyi\MegaMenuApi\Api\Data\Menu\MenuPlacementInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Tree\ChangeInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Tree\TreeInterface;
 
@@ -67,11 +68,13 @@ interface VersionInterface
     public function getNumber(): ?int;
 
     /**
-     * Get how many times the version's tree has been stored: 1 once it was stored, one more on each replacement
+     * Get how many times the version has been stored: 1 once it was stored, one more on each replacement
      *
-     * Only the draft of a menu is ever replaced, so only a draft's count grows, and a save of a draft is made
-     * against it: a save that names a count the draft no longer holds is refused, because someone else saved it
-     * meanwhile. It is not the written menu's revision, which is a hash of what a store view is shown.
+     * Only the draft of a menu and its campaigns are ever replaced, so only their count grows: a save of the draft's
+     * tree, its Design or its placement counts, and so does placing the menu, which writes the draft's placement too;
+     * so does each save of a campaign. A save is made against it: a save that names a count the version no longer
+     * holds is refused, because someone else saved it meanwhile. It is not the written menu's revision, which is a
+     * hash of what a store view is shown.
      *
      * @return int
      */
@@ -92,6 +95,36 @@ interface VersionInterface
     public function getTree(): ?TreeInterface;
 
     /**
+     * Get the choices made for the whole menu, stored with the tree of a regular version or of the draft
+     *
+     * @return MenuDesignInterface|null Null for a campaign, which is shown with the Design of the regular version
+     *     it changes
+     */
+    public function getDesign(): ?MenuDesignInterface;
+
+    /**
+     * Get where the draft places the menu once it is published, or where a publish set for a time places it
+     *
+     * A placement saved with the draft waits for publishing, like everything else the draft holds; a draft that
+     * stores none places the menu where it is now. A regular version published at a set time keeps the placement of
+     * the draft it was made from, and places the menu there when its time comes. Store views the shop no longer has
+     * are left out.
+     *
+     * @return MenuPlacementInterface|null Null for a regular version published at once and for a campaign
+     */
+    public function getPlacement(): ?MenuPlacementInterface;
+
+    /**
+     * Get the placement a scheduled publication still has to apply.
+     *
+     * On the regular version in effect this takes precedence over the menu's physical placement. Once applied,
+     * the menu's own placement governs again, even if it has since changed.
+     *
+     * @return MenuPlacementInterface|null Null for drafts, campaigns and completed publications
+     */
+    public function getUnappliedPlacement(): ?MenuPlacementInterface;
+
+    /**
      * Get the changes a campaign lays over the regular menu
      *
      * @return list<ChangeInterface> Empty for a regular version or the draft
@@ -99,7 +132,7 @@ interface VersionInterface
     public function getChanges(): array;
 
     /**
-     * Get the instant a regular version went live
+     * Get the instant a regular version went live, or goes live when it was published for a later time
      *
      * @return string|null Null for a draft or a campaign
      */
@@ -108,14 +141,14 @@ interface VersionInterface
     /**
      * Get the instant a campaign starts
      *
-     * @return string|null Null for a regular version or the draft
+     * @return string|null Null for a regular version, the draft, or a campaign without dates
      */
     public function getStartsAt(): ?string;
 
     /**
      * Get the instant a campaign ends; that instant is no longer part of it
      *
-     * @return string|null Null for a regular version or the draft
+     * @return string|null Null for a regular version, the draft, or a campaign without dates
      */
     public function getEndsAt(): ?string;
 
@@ -139,4 +172,13 @@ interface VersionInterface
      * @return string '' when there is none
      */
     public function getNote(): string;
+
+    /**
+     * Get the number of the published version the draft was put back from
+     *
+     * It is the draft's until its next save: from then on the draft is somebody's work again.
+     *
+     * @return int|null Null for a draft saved since, and for a regular version or a campaign
+     */
+    public function getRestoredFrom(): ?int;
 }

@@ -15,8 +15,10 @@ use Hryvinskyi\MegaMenuApi\Api\Exception\NothingToPublishException;
 /**
  * Makes a menu's draft live as its next regular version
  *
- * A menu for the header takes the header of every store view it serves. A menu never published is published even
- * when its draft is empty.
+ * The menu is placed where its draft places it: a menu for the header takes the header of every store view it then
+ * serves and gives back the header of every store view it no longer serves. A menu never published is published
+ * even when its draft is empty. A publish of the menu set for a later time, still waiting, is taken away: this one
+ * takes its place.
  *
  * @api
  */
@@ -29,7 +31,8 @@ interface PublishingInterface
      * @param string $actor Who publishes it: an admin's user name, or `console`
      * @param string $note A note kept with the version; '' for none
      * @return VersionInterface The new regular version
-     * @throws NothingToPublishException When the draft does not differ from the regular version in effect
+     * @throws NothingToPublishException When neither the draft's tree nor its Design differs from the regular version
+     *     in effect, and the draft places the menu where it is now
      */
     public function publish(int $menuId, string $actor, string $note = ''): VersionInterface;
 }

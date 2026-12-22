@@ -36,4 +36,18 @@ interface DraftMenuInterface
      * @throws \JsonException When a text of the menu cannot be encoded
      */
     public function menuOf(int $menuId, int $storeId): WrittenMenuInterface;
+
+    /**
+     * Get the menu of a menu's draft as the person editing it works on it
+     *
+     * The same menu with what no store view shows: the columns that hold no block yet, and in the place of each block
+     * with nothing to show one of the kind `WrittenBlockInterface::NOTHING`.
+     *
+     * @param int $menuId
+     * @param int $storeId
+     * @return WrittenMenuInterface
+     * @throws NoSuchEntityException When the menu does not exist or has no draft
+     * @throws \JsonException When a text of the menu cannot be encoded
+     */
+    public function editedMenuOf(int $menuId, int $storeId): WrittenMenuInterface;
 }

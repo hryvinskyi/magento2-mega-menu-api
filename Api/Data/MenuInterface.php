@@ -10,9 +10,10 @@ declare(strict_types=1);
 namespace Hryvinskyi\MegaMenuApi\Api\Data;
 
 /**
- * A menu: a named navigation with an identifier, a place, the store views it serves and its Design defaults
+ * A menu: a named navigation with an identifier, a place and the store views it serves
  *
- * A read model. A menu changes only through the menu management contract; what it shows lives in its versions.
+ * A read model. A menu changes only through the menu management contract; what it shows, its tree and its Design,
+ * lives in its versions.
  *
  * @api
  */
@@ -65,13 +66,6 @@ interface MenuInterface
      * @return list<int> Store view ids
      */
     public function getStoreIds(): array;
-
-    /**
-     * Get the choices made for the whole menu
-     *
-     * @return MenuDesignInterface
-     */
-    public function getDesign(): MenuDesignInterface;
 
     /**
      * Get when the menu was last changed: an instant in UTC, `Y-m-d H:i:s`

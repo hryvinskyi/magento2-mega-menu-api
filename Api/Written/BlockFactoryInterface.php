@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Hryvinskyi\MegaMenuApi\Api\Written;
 
 use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenBlockInterface;
+use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenDesignInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenEntryInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenLinkInterface;
 use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenPictureInterface;
@@ -18,7 +19,8 @@ use Hryvinskyi\MegaMenuApi\Api\Data\Written\WrittenPictureInterface;
  * Creates the blocks of a column of a written menu; it only creates one value from its arguments, and checks
  * nothing
  *
- * A kind of block of any module builds what it writes with it.
+ * A kind of block of any module builds what it writes with it. Every argument is given, the block's own design
+ * included: a kind of block passes null for it, and the engine gives the block the design its part holds.
  *
  * @api
  */
@@ -38,19 +40,21 @@ interface BlockFactoryInterface
      * @param array<string,string|int|bool|list<int>|list<string>> $values What only this kind of block knows
      * @param array<string,list<string>> $hidden Breakpoint set → breakpoint names it is not shown on
      * @param list<string> $cacheTags The cache tags of what it prints that changes on its own
+     * @param WrittenDesignInterface|null $design Its own design; null when it has none
      * @return WrittenBlockInterface
      */
     public function block(
         string $key,
         string $partId,
         string $kind,
-        string $title = '',
-        array $entries = [],
-        ?WrittenEntryInterface $all = null,
-        ?WrittenPictureInterface $picture = null,
-        ?WrittenLinkInterface $link = null,
-        array $values = [],
-        array $hidden = [],
-        array $cacheTags = []
+        string $title,
+        array $entries,
+        ?WrittenEntryInterface $all,
+        ?WrittenPictureInterface $picture,
+        ?WrittenLinkInterface $link,
+        array $values,
+        array $hidden,
+        array $cacheTags,
+        ?WrittenDesignInterface $design
     ): WrittenBlockInterface;
 }

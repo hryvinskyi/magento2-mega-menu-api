@@ -12,14 +12,15 @@ namespace Hryvinskyi\MegaMenuApi\Api\Data\Tree;
 /**
  * One change of a campaign, tied to a part by its identifier
  *
- * Laid over the regular menu while the campaign is live; a change whose part is no longer in the tree is passed over.
+ * Laid over the regular menu while the campaign is live; a change that finds nothing in the tree to apply to — its
+ * part gone, the holder it names gone, a part to add there already — is passed over.
  *
  * @api
  */
 interface ChangeInterface
 {
     /**
-     * Get what the change does: `move` or `set`
+     * Get what the change does: `set`, `move`, `add` or `remove`
      *
      * @return string
      */
@@ -33,7 +34,7 @@ interface ChangeInterface
     public function getPartId(): string;
 
     /**
-     * Get the change's arguments: where a part moves to, or the fields it sets
+     * Get the change's arguments: the fields it sets, where a part moves to, or where a part is added and the part
      *
      * @return ValuesInterface
      */

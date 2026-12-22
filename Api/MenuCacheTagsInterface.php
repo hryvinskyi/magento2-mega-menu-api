@@ -33,6 +33,14 @@ interface MenuCacheTagsInterface
     public function ofSubmenus(int $menuId): string;
 
     /**
+     * Get the tag carried by whatever prints the stylesheet of a menu's own design
+     *
+     * @param int $menuId
+     * @return string
+     */
+    public function ofStyles(int $menuId): string;
+
+    /**
      * Get the tag carried by every page of a store view, whether or not a menu is in its header
      *
      * @param int $storeId

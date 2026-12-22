@@ -1,0 +1,18 @@
+{
+    "name": "@hryvinskyi/mega-menu-preview-protocol",
+    "description": "The messages between the mega menu's editor and the render of a draft in its preview frame, both ways: their channel, their shapes, a builder for each and a reader for each direction. Shipped as source, which the editor's and the storefront's workspaces build in.",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22.15"
+    },
+    "scripts": {
+        "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.protocol.json",
+        "test": "node --import tsx --test 'src/**/*.test.ts'"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.3",
+        "tsx": "4.23.15",
+        "typescript": "7.0.2"
+    }
+}

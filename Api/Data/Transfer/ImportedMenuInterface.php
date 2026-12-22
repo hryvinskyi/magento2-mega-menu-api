@@ -38,6 +38,13 @@ interface ImportedMenuInterface
     public function getVersionNames(): array;
 
     /**
+     * Get the names of the campaigns the file gives dates
+     *
+     * @return list<string>
+     */
+    public function getDatedCampaigns(): array;
+
+    /**
      * Count the items of the bar
      *
      * @return int

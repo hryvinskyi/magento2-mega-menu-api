@@ -20,6 +20,12 @@ namespace Hryvinskyi\MegaMenuApi\Api\Data\Written;
 interface WrittenBlockInterface
 {
     /**
+     * The kind of a block that stands in for one with nothing to show, under its heading; it is written only for a
+     * person editing the menu
+     */
+    public const NOTHING = 'nothing';
+
+    /**
      * Get the block's key: unique within the menu and stable from write to write
      *
      * @return string
@@ -97,4 +103,11 @@ interface WrittenBlockInterface
      * @return list<string>
      */
     public function getCacheTags(): array;
+
+    /**
+     * Get the block's own design
+     *
+     * @return WrittenDesignInterface|null Null when it has none
+     */
+    public function getDesign(): ?WrittenDesignInterface;
 }

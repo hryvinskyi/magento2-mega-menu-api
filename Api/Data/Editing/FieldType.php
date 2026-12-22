@@ -41,7 +41,10 @@ enum FieldType: string
     /** A display rule: nothing, or conditions over what the visit is */
     case Rule = 'rule';
 
-    /** True for each screen the part is not shown on: breakpoint set, then breakpoint */
+    /**
+     * True for each screen the part is not shown on: breakpoint set, then breakpoint, or `phone` in any set for the
+     * screen below the width the menu becomes a bar at
+     */
     case Screens = 'screens';
 
     /** A width of twelve per screen: breakpoint set, then breakpoint */
@@ -52,4 +55,22 @@ enum FieldType: string
 
     /** A list of objects, each with the fields the field describes, each identified by one of them */
     case RecordList = 'records';
+
+    /** A colour, as `#` and six hexadecimal digits in small letters */
+    case Colour = 'colour';
+
+    /**
+     * The name of one of the icons the field offers, or of an icon of the set a field `set` beside it names, when the
+     * description has one
+     */
+    case Icon = 'icon';
+
+    /** The path of a picture below the media folder */
+    case Picture = 'picture';
+
+    /**
+     * A picture below the media folder with the size it is shown at, in pixels: an object of the path under `file`
+     * and the width and height under `w` and `h`
+     */
+    case ShownPicture = 'shownPicture';
 }

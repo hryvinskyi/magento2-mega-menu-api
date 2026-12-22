@@ -23,7 +23,8 @@ interface TreeChangesInterface
      * Apply changes to a tree, in order
      *
      * @param TreeInterface $tree
-     * @param list<ChangeInterface> $changes A change whose part is not in the tree is passed over
+     * @param list<ChangeInterface> $changes A change that finds nothing in the tree to apply to, or that would leave
+     *     a part where it cannot stand, is passed over
      * @return TreeInterface A new tree; the one given is left as it is
      */
     public function apply(TreeInterface $tree, array $changes): TreeInterface;

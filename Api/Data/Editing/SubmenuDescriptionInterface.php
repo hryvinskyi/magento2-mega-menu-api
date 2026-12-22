@@ -66,9 +66,9 @@ interface SubmenuDescriptionInterface
     public function getPlaceOfChildren(): ?Place;
 
     /**
-     * Get the codes of the kinds an item starts out holding when it opens this shape
+     * Get the parts an item starts out holding when it is given this shape
      *
-     * @return list<string>
+     * @return list<StartingPartInterface>
      */
-    public function getStartingChildren(): array;
+    public function getStartingParts(): array;
 }

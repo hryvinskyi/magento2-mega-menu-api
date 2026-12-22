@@ -57,6 +57,17 @@ interface KindDescriptionInterface
     public function getFields(): array;
 
     /**
+     * Get the fields of a part's own design
+     *
+     * They are kept together under the part's field `ds`, apart from the fields above, and each stands in a named
+     * section as those do. Two fields may share a name when their conditions tell them apart: a value is then
+     * checked by the one whose condition holds.
+     *
+     * @return list<FieldDescriptionInterface> Empty for a kind whose parts have no design of their own
+     */
+    public function getDesignFields(): array;
+
+    /**
      * Get the places a part of this kind may stand in
      *
      * @return list<Place>

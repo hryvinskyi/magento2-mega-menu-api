@@ -9,15 +9,26 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\MegaMenuApi\Api\Exception;
 
-use Magento\Framework\Exception\LocalizedException;
+use Hryvinskyi\MegaMenuApi\Api\PublishRefusal;
+use Magento\Framework\Phrase;
 
 /**
  * Publishing was refused: the draft does not differ from the regular version in effect
  *
- * A menu never published is never refused for this. The message is the thrower's.
+ * A menu never published is never refused for this. Its reason is always `nothing_to_publish`. The message is the
+ * thrower's.
  *
  * @api
  */
-class NothingToPublishException extends LocalizedException
+class NothingToPublishException extends PublishRefusedException
 {
+    /**
+     * @param Phrase $phrase
+     * @param \Exception|null $cause
+     * @param int $code
+     */
+    public function __construct(Phrase $phrase, ?\Exception $cause = null, int $code = 0)
+    {
+        parent::__construct($phrase, PublishRefusal::NothingToPublish, $cause, $code);
+    }
 }

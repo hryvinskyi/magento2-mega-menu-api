@@ -17,8 +17,8 @@ namespace Hryvinskyi\MegaMenuApi\Api\Data\Editing;
  * never an input 40 characters wide. What a field means is the wording of the module that owns the kind.
  *
  * A description says what the kind's own check demands, and no more: a field the check accepts in a written form no
- * type carries — a path below the media folder, an identifier, an attribute code — is described as a text, and the
- * form itself is refused by the engine, which names the field.
+ * type carries — an identifier, an attribute code — is described as a text, and the form itself is refused by the
+ * engine, which names the field. A path of a picture below the media folder has a type of its own.
  *
  * @api
  */
@@ -109,6 +109,16 @@ interface FieldDescriptionInterface
     public function getFields(): array;
 
     /**
+     * Get the condition under which a screen shows the field
+     *
+     * The condition is the screen's: the engine keeps a value whose condition no longer holds, and what reads the
+     * value leaves it unused where it does not apply.
+     *
+     * @return FieldConditionInterface|null Null for a field a screen always shows
+     */
+    public function getShownWhen(): ?FieldConditionInterface;
+
+    /**
      * Get the field of a record that says which thing the record stands for
      *
      * A record of a list is found by it rather than by where it stands, so a record keeps its meaning when the list
@@ -117,4 +127,21 @@ interface FieldDescriptionInterface
      * @return string|null Null for a field that holds no list of records
      */
     public function getKeyField(): ?string;
+
+    /**
+     * Get the reference field of the same kind whose thing a part shows while this title is left empty
+     *
+     * An item left untitled shows the name of the category or page it leads to; a screen calls the part by that name
+     * and says so under the empty title. A title nothing stands in for shows nothing when it is empty.
+     *
+     * @return string|null Null for a field nothing stands in for
+     */
+    public function getFallbackField(): ?string;
+
+    /**
+     * Get the translated help that applies regardless of the current selection
+     *
+     * @return string|null Null when the field has no fixed help
+     */
+    public function getHelp(): ?string;
 }

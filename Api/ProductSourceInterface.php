@@ -36,7 +36,7 @@ interface ProductSourceInterface
     public function getLabel(): string;
 
     /**
-     * Choose products the category's page would list
+     * Choose products the category's page lists, and those of the pages below it when it lists only its own
      *
      * @param WriteContextInterface $context
      * @param int $categoryId

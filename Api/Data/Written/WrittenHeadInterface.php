@@ -62,6 +62,13 @@ interface WrittenHeadInterface
     public function getSubmenusHash(): string;
 
     /**
+     * Get a hash of what the menu's own stylesheet holds
+     *
+     * @return string Empty when the menu has nothing of its own to style, and there is no stylesheet to print
+     */
+    public function getStylesHash(): string;
+
+    /**
      * Get the display rules of the menu's parts
      *
      * @return array<string, string> Part identifier → the stored form of its display rule
